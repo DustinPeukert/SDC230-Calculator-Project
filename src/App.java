@@ -1,13 +1,15 @@
 /*
  * Name: Dustin Peukert
- * Date: 3/8/26
- * Assignment: SDC230 1.4 Project: User Interactions and I/O
+ * Date: 3/15/26
+ * Assignment: SDC230 2.2 Project: Software Design and Control Statements
  * 
  * Main application program class.
- * In this application we will print some basic information
- * and a welcome message. We will also be taking some user
- * input to perform integer and floating point operations.
- * Finally we will print a closing message.
+ * In this application we will print a header and welcome message,
+ * display a menu of basic mathematical operations, and allow the
+ * user to select an operation to perform. The program will ask
+ * for numeric input, perform the calculation, and display the result.
+ * The menu will repeat until the user chooses to quit, after which
+ * a closing message will be printed.
 */
 
 import java.util.Scanner;
