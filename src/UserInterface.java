@@ -35,14 +35,14 @@ public class UserInterface {
     // in a later phase I'd like to try and change the display format
     // to be variable depending on how many non-zero values are in the decimal
     public static void displayCalculation(double num1, String operation, double num2, double result) {
-        System.out.printf("%.2f %s %.2f = %.2f",
+        System.out.printf("%.2f %s %.2f = %.2f\n\n",
             num1, operation, num2, result
         );
     }
 
     // displays passed error message in a standard format
     public static void displayError(String message) {
-        System.out.printf("Error: $s\n", message);
+        System.out.printf("Error: %s\n", message);
     }
 
     public static void printClosing() {
