@@ -1,7 +1,7 @@
 /*
  * Name: Dustin Peukert
- * Date: 3/15/26
- * Assignment: SDC230 2.2 Project: Software Design and Control Statements
+ * Date: 3/22/26
+ * Assignment: SDC230 3.2 Project - Arrays and Lists
  * 
  * Main application program class.
  * In this application we will print a header and welcome message,
@@ -76,12 +76,150 @@ public class App {
             }
             return true;
         } 
-        else if (choice == 5) { // exit
+        else if (choice == 5) { // single memory submenu
+            handleSingleMemory(input);
+            return true;
+        }
+        else if (choice == 6) { // collection memory submenu
+            handleCollectionMemory(input);
+            return true;
+        }
+        else if (choice == 7) { // exit
             return false;
         } 
         else { // invalid option error display
             UserInterface.displayError("Invalid menu option.");
             return true;
+        }
+    }
+
+    // method controlling single value memory
+    public static void handleSingleMemory(Scanner input) {
+        boolean inMenu = true;
+
+        while (inMenu) {
+            UserInterface.showSingleMemoryMenu();
+            int choice = input.nextInt();
+
+            if (choice == 1) {
+                if (MemoryManager.hasSingleValue()) {
+                    UserInterface.displayError("A value is already stored. Use Replace Value instead.\n");
+                }
+                else {
+                    double value = UserInterface.promptUserNum(input, "Enter value to store: ");
+                    MemoryManager.storeSingleValue(value);
+                    UserInterface.displayMessage("Value stored.\n");
+                }
+            }
+            else if (choice == 2) {
+                if (MemoryManager.hasSingleValue()) {
+                    UserInterface.displayMessage("Stored value: " + MemoryManager.getSingleValue() + "\n");
+                }
+                else {
+                    UserInterface.displayError("No value stored.\n");
+                }
+            }
+            else if (choice == 3) {
+                if (MemoryManager.hasSingleValue()) {
+                    MemoryManager.clearSingleValue();
+                    UserInterface.displayMessage("Memory cleared.\n");
+                }
+                else {
+                    UserInterface.displayError("No value stored.\n");
+                }
+            }
+            else if (choice == 4) {
+                if (MemoryManager.hasSingleValue()) {
+                    double value = UserInterface.promptUserNum(input, "Enter new value: ");
+                    MemoryManager.replaceSingleValue(value);
+                    UserInterface.displayMessage("Value replaced.\n");
+                }
+                else {
+                    UserInterface.displayError("No value is currently stored. Use Store Value first.\n");
+                }
+            }
+            else if (choice == 5) {
+                inMenu = false;
+            }
+            else {
+                UserInterface.displayError("Invalid option.\n");
+            }
+        }
+    }
+
+    // method controlling collection type memory
+    public static void handleCollectionMemory(Scanner input) {
+        boolean inMenu = true;
+
+        while (inMenu) {
+            UserInterface.showCollectionMemoryMenu();
+            int choice = input.nextInt();
+
+            if (choice == 1) {
+                if (MemoryManager.isFull()) {
+                    UserInterface.displayError("Collection memory is full.\n");
+                }
+                else {
+                    int value = UserInterface.promptUserInt(input, "Enter integer value: ");
+                    MemoryManager.addValue(value);
+                    UserInterface.displayMessage("Value added.\n");
+                }
+            }
+            else if (choice == 2) {
+                if (MemoryManager.isEmpty()) {
+                    UserInterface.displayError("No values stored.\n");
+                }
+                else {
+                    UserInterface.displayMessage("Stored values:");
+                    for (int i = 0; i < MemoryManager.getCount(); i++) {
+                        UserInterface.displayMessage(MemoryManager.getValueAt(i) + "");
+                    }
+                    System.out.println();
+                }
+            }
+            else if (choice == 3) {
+                UserInterface.displayMessage("Count: " + MemoryManager.getCount() + "\n");
+            }
+            else if (choice == 4) {
+                if (MemoryManager.isEmpty()) {
+                    UserInterface.displayError("No values stored.\n");
+                }
+                else {
+                    int value = UserInterface.promptUserInt(input, "Enter value to remove: ");
+
+                    if (MemoryManager.removeValue(value)) {
+                        UserInterface.displayMessage("Value removed.\n");
+                    }
+                    else {
+                        UserInterface.displayError("Value not found.\n");
+                    }
+                }
+            }
+            else if (choice == 5) {
+                UserInterface.displayMessage("Sum: " + MemoryManager.getSum() + "\n");
+            }
+            else if (choice == 6) {
+                if (MemoryManager.isEmpty()) {
+                    UserInterface.displayError("No values stored.\n");
+                }
+                else {
+                    UserInterface.displayMessage("Average: " + MemoryManager.getAverage() + "\n");
+                }
+            }
+            else if (choice == 7) {
+                if (MemoryManager.getCount() < 2) {
+                    UserInterface.displayError("At least two values are needed.\n");
+                }
+                else {
+                    UserInterface.displayMessage("Difference: " + MemoryManager.getFirstLastDifference() + "\n");
+                }
+            }
+            else if (choice == 8) {
+                inMenu = false;
+            }
+            else {
+                UserInterface.displayError("Invalid option.\n");
+            }
         }
     }
 }

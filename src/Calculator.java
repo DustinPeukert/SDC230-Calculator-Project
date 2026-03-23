@@ -1,7 +1,7 @@
 /*
  * Name: Dustin Peukert
- * Date: 3/15/26
- * Assignment: SDC230 2.2 Project: Software Design and Control Statements
+ * Date: 3/22/26
+ * Assignment: SDC230 3.2 Project - Arrays and Lists
  * 
  * Calculator class.
  * This class contains functions to process user input:
