@@ -63,19 +63,33 @@ public class App {
             return true;
         } 
         else if (choice == 4) { // division
-            num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
-            num2 = UserInterface.promptUserNum(input, "Enter second number: ");
+            boolean valid = false;
 
-            if (num2 == 0) { // divide by zero check
-                // just displays error and returns to menu for now
-                // later implementation will hopefully move towards reprompting the user instead
-                UserInterface.displayError("Division by zero is not allowed.\n"); 
-            } else {
-                result = Calculator.divide(num1, num2);
-                UserInterface.displayCalculation(num1, "/", num2, result);
+            while (!valid) {
+                try {
+                    num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
+                    num2 = UserInterface.promptUserNum(input, "Enter second number: ");
+
+                    if (num2 == 0) {
+                        throw new ArithmeticException("Division by zero is not allowed.");
+                    }
+
+                    result = Calculator.divide(num1, num2);
+                    UserInterface.displayCalculation(num1, "/", num2, result);
+
+                    valid = true;
+                } 
+                catch (ArithmeticException e) {
+                    UserInterface.displayError(e.getMessage() + "\n");
+                } 
+                catch (java.util.InputMismatchException e) {
+                    UserInterface.displayError("Invalid input. Please enter numbers only.\n");
+                    input.nextLine(); // VERY IMPORTANT
+                }
             }
+
             return true;
-        } 
+        }
         else if (choice == 5) { // collection memory submenu
             handleCollectionMemory(input);
             return true;
