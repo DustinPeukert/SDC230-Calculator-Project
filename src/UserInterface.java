@@ -1,7 +1,7 @@
 /*
  * Name: Dustin Peukert
- * Date: 3/22/26
- * Assignment: SDC230 3.2 Project - Arrays and Lists
+ * Date: 3/29/26
+ * Assignment: SDC230 4.2 Project - Arrays and Lists
  * 
  * UserInterface class.
  * This class contains functions for prompting user input and printing
@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class UserInterface {
     public static void printHeader() {
-        System.out.println("Dustin: Project Week 3 - Java Calculator\n");
+        System.out.println("Dustin: Project Week 4 - Java Calculator\n");
     }
 
     public static void printWelcome() {
