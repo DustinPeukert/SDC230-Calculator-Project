@@ -17,7 +17,7 @@ public class UserInterface {
 
     public static void printWelcome() {
         System.out.println("Welcome to Dustin's Java Calculator.");
-        System.out.println("Select an operation from the menu.\n");
+        System.out.println("Select an operation from the menu.");
     }
 
     public static void showMenu() {

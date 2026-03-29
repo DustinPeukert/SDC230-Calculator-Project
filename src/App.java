@@ -31,7 +31,7 @@ public class App {
                 choice = input.nextInt(); // attempts to collect menu choice from user
             }
             catch (java.util.InputMismatchException e) { // if wrong input type, notifies user and clears input value
-                UserInterface.displayError("Invalid menu choice. Enter a number.\n");
+                UserInterface.displayError("Invalid menu choice. Enter a number.");
                 input.nextLine();
                 continue; // skips to beginning of next loop
             }
@@ -92,7 +92,7 @@ public class App {
                 } 
                 catch (java.util.InputMismatchException e) {
                     UserInterface.displayError("Invalid input. Please enter numbers only.\n");
-                    input.nextLine(); // VERY IMPORTANT
+                    input.nextLine();
                 }
             }
 
