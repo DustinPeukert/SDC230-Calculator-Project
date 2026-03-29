@@ -76,74 +76,16 @@ public class App {
             }
             return true;
         } 
-        else if (choice == 5) { // single memory submenu
-            handleSingleMemory(input);
-            return true;
-        }
-        else if (choice == 6) { // collection memory submenu
+        else if (choice == 5) { // collection memory submenu
             handleCollectionMemory(input);
             return true;
         }
-        else if (choice == 7) { // exit
+        else if (choice == 6) { // exit
             return false;
         } 
         else { // invalid option error display
             UserInterface.displayError("Invalid menu option.");
             return true;
-        }
-    }
-
-    // method controlling single value memory
-    public static void handleSingleMemory(Scanner input) {
-        boolean inMenu = true;
-
-        while (inMenu) {
-            UserInterface.showSingleMemoryMenu();
-            int choice = input.nextInt();
-
-            if (choice == 1) {
-                if (MemoryManager.hasSingleValue()) {
-                    UserInterface.displayError("A value is already stored. Use Replace Value instead.\n");
-                }
-                else {
-                    double value = UserInterface.promptUserNum(input, "Enter value to store: ");
-                    MemoryManager.storeSingleValue(value);
-                    UserInterface.displayMessage("Value stored.\n");
-                }
-            }
-            else if (choice == 2) {
-                if (MemoryManager.hasSingleValue()) {
-                    UserInterface.displayMessage("Stored value: " + MemoryManager.getSingleValue() + "\n");
-                }
-                else {
-                    UserInterface.displayError("No value stored.\n");
-                }
-            }
-            else if (choice == 3) {
-                if (MemoryManager.hasSingleValue()) {
-                    MemoryManager.clearSingleValue();
-                    UserInterface.displayMessage("Memory cleared.\n");
-                }
-                else {
-                    UserInterface.displayError("No value stored.\n");
-                }
-            }
-            else if (choice == 4) {
-                if (MemoryManager.hasSingleValue()) {
-                    double value = UserInterface.promptUserNum(input, "Enter new value: ");
-                    MemoryManager.replaceSingleValue(value);
-                    UserInterface.displayMessage("Value replaced.\n");
-                }
-                else {
-                    UserInterface.displayError("No value is currently stored. Use Store Value first.\n");
-                }
-            }
-            else if (choice == 5) {
-                inMenu = false;
-            }
-            else {
-                UserInterface.displayError("Invalid option.\n");
-            }
         }
     }
 

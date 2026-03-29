@@ -26,19 +26,8 @@ public class UserInterface {
         System.out.println("2. Subtract");
         System.out.println("3. Multiply");
         System.out.println("4. Divide");
-        System.out.println("5. Single Memory");
-        System.out.println("6. Collection Memory");
-        System.out.println("7. Quit");
-        System.out.print("Enter your choice: ");
-    }
-
-    public static void showSingleMemoryMenu() {
-        System.out.println("\n--- Single Memory Menu ---");
-        System.out.println("1. Store value");
-        System.out.println("2. Retrieve value");
-        System.out.println("3. Clear value");
-        System.out.println("4. Replace value");
-        System.out.println("5. Return to main menu");
+        System.out.println("5. Collection Memory");
+        System.out.println("6. Quit");
         System.out.print("Enter your choice: ");
     }
 

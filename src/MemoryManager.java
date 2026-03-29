@@ -10,39 +10,9 @@
 */
 
 public class MemoryManager {
-    // single-value memory
-    private static double singleValue;
-    private static boolean hasSingleValue = false;
-
-    // collection memory
     private static int[] values = new int[10];
     private static int count = 0;
 
-    // single-value memory methods
-    public static void storeSingleValue(double value) {
-        singleValue = value;
-        hasSingleValue = true;
-    }
-
-    public static double getSingleValue() {
-        return singleValue;
-    }
-
-    public static void clearSingleValue() {
-        singleValue = 0;
-        hasSingleValue = false;
-    }
-
-    public static void replaceSingleValue(double value) {
-        singleValue = value;
-        hasSingleValue = true;
-    }
-
-    public static boolean hasSingleValue() {
-        return hasSingleValue;
-    }
-
-    // collection memory methods
     public static boolean addValue(int value) {
         if (count < values.length) {
             values[count] = value;
