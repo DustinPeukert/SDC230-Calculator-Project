@@ -25,8 +25,16 @@ public class App {
 
         while (running) { // main calculator loop, runs while true
             UserInterface.showMenu();
-            int choice = input.nextInt(); // gets menu choice
+            int choice = 0;
 
+            try {
+                choice = input.nextInt(); // attempts to collect menu choice from user
+            }
+            catch (java.util.InputMismatchException e) { // if wrong input type, notifies user and clears input value
+                UserInterface.displayError("Invalid menu choice. Enter a number.\n");
+                input.nextLine();
+                continue; // skips to beginning of next loop
+            }
             // processes menu choice and returns boolean to determine run status
             running = processMenuChoice(choice, input);
         }
