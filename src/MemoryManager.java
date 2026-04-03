@@ -1,7 +1,7 @@
 /*
  * Name: Dustin Peukert
- * Date: 3/29/26
- * Assignment: SDC230 4.2 Project - Arrays and Lists
+ * Date: 4/3/26
+ * Assignment: SDC230 5.2 Project - Arrays and Lists
  * 
  * MemoryManager class.
  * This class contains all methods for memory management
