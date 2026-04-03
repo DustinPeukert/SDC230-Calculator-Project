@@ -50,26 +50,68 @@ public class App {
         double result;
 
         if (choice == 1) { // addition
-            num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
-            num2 = UserInterface.promptUserNum(input, "Enter second number: ");
-            result = Calculator.add(num1, num2);
-            UserInterface.displayCalculation(num1, "+", num2, result);
+            boolean valid = false;
+
+            while (!valid) {
+                try {
+                    num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
+                    num2 = UserInterface.promptUserNum(input, "Enter second number: ");
+
+                    result = Calculator.add(num1, num2);
+                    UserInterface.displayCalculation(num1, "+", num2, result);
+
+                    valid = true;
+                }
+                catch (java.util.InputMismatchException e) {
+                    UserInterface.displayError("Invalid input. Please enter numbers only.");
+                    input.nextLine();
+                }
+            }
+
             return true;
-        } 
+        }
         else if (choice == 2) { // subtraction
-            num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
-            num2 = UserInterface.promptUserNum(input, "Enter second number: ");
-            result = Calculator.subtract(num1, num2);
-            UserInterface.displayCalculation(num1, "-", num2, result);
+            boolean valid = false;
+
+            while (!valid) {
+                try {
+                    num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
+                    num2 = UserInterface.promptUserNum(input, "Enter second number: ");
+
+                    result = Calculator.subtract(num1, num2);
+                    UserInterface.displayCalculation(num1, "-", num2, result);
+
+                    valid = true;
+                }
+                catch (java.util.InputMismatchException e) {
+                    UserInterface.displayError("Invalid input. Please enter numbers only.");
+                    input.nextLine();
+                }
+            }
+
             return true;
-        } 
+        }
         else if (choice == 3) { // multiplication
-            num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
-            num2 = UserInterface.promptUserNum(input, "Enter second number: ");
-            result = Calculator.multiply(num1, num2);
-            UserInterface.displayCalculation(num1, "*", num2, result);
+            boolean valid = false;
+
+            while (!valid) {
+                try {
+                    num1 = UserInterface.promptUserNum(input, "\nEnter first number: ");
+                    num2 = UserInterface.promptUserNum(input, "Enter second number: ");
+
+                    result = Calculator.multiply(num1, num2);
+                    UserInterface.displayCalculation(num1, "*", num2, result);
+
+                    valid = true;
+                }
+                catch (java.util.InputMismatchException e) {
+                    UserInterface.displayError("Invalid input. Please enter numbers only.");
+                    input.nextLine();
+                }
+            }
+
             return true;
-        } 
+        }
         else if (choice == 4) { // division
             boolean valid = false;
 
@@ -91,7 +133,7 @@ public class App {
                     UserInterface.displayError(e.getMessage() + "\n");
                 } 
                 catch (java.util.InputMismatchException e) {
-                    UserInterface.displayError("Invalid input. Please enter numbers only.\n");
+                    UserInterface.displayError("Invalid input. Please enter numbers only.");
                     input.nextLine();
                 }
             }
@@ -117,6 +159,7 @@ public class App {
 
         while (inMenu) {
             UserInterface.showCollectionMemoryMenu();
+
             int choice = input.nextInt();
 
             if (choice == 1) {
