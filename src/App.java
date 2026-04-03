@@ -159,17 +159,31 @@ public class App {
 
         while (inMenu) {
             UserInterface.showCollectionMemoryMenu();
+            int choice = 0;
 
-            int choice = input.nextInt();
+            try {
+                choice = input.nextInt();
+            }
+            catch (java.util.InputMismatchException e) {
+                UserInterface.displayError("Invalid menu option. Enter a number.");
+                input.nextLine();
+                continue;
+            }
 
             if (choice == 1) {
                 if (MemoryManager.isFull()) {
-                    UserInterface.displayError("Collection memory is full.\n");
+                    UserInterface.displayError("Collection memory is full.");
                 }
                 else {
-                    int value = UserInterface.promptUserInt(input, "Enter integer value: ");
-                    MemoryManager.addValue(value);
-                    UserInterface.displayMessage("Value added.\n");
+                    try {
+                        int value = UserInterface.promptUserInt(input, "Enter integer value: ");
+                        MemoryManager.addValue(value);
+                        UserInterface.displayMessage("Value added.\n");
+                    }
+                    catch (java.util.InputMismatchException e) {
+                        UserInterface.displayError("Invalid input. Please enter integers only.");
+                        input.nextLine();
+                    }
                 }
             }
             else if (choice == 2) {
@@ -192,13 +206,19 @@ public class App {
                     UserInterface.displayError("No values stored.\n");
                 }
                 else {
-                    int value = UserInterface.promptUserInt(input, "Enter value to remove: ");
+                    try {
+                        int value = UserInterface.promptUserInt(input, "Enter value to remove: ");
 
-                    if (MemoryManager.removeValue(value)) {
-                        UserInterface.displayMessage("Value removed.\n");
+                        if (MemoryManager.removeValue(value)) {
+                            UserInterface.displayMessage("Value removed.\n");
+                        }
+                        else {
+                            UserInterface.displayError("Value not found.\n");
+                        }
                     }
-                    else {
-                        UserInterface.displayError("Value not found.\n");
+                    catch (java.util.InputMismatchException e) {
+                        UserInterface.displayError("Invalid input. Please enter integers only.");
+                        input.nextLine();
                     }
                 }
             }
